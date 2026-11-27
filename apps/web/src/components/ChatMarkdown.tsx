@@ -12,7 +12,9 @@ import {
   inlineCodeFilePathCandidate,
 } from "@t3tools/shared/markdownLinks";
 import { taskListMarkerOffset } from "@t3tools/shared/markdownTaskList";
+import { promptLinkAppPath } from "@t3tools/shared/promptLinks";
 import { isHostPath, resolveWorkspaceFilePath } from "@t3tools/shared/path";
+import { useRouter } from "@tanstack/react-router";
 import { usePullRequestLinking } from "~/hooks/usePullRequestLinking";
 import {
   AuthFilesystemReadScope,
@@ -424,10 +426,40 @@ const CHAT_MARKDOWN_LITERAL_HTML_REHYPE_PLUGINS = [
   rehypeChipPunctuation,
 ] satisfies NonNullable<ReactMarkdownOptions["rehypePlugins"]>;
 
+function markdownDraftPromptPath(href: string): string | null {
+  if (!href.startsWith("t3code://new")) return null;
+  const path = promptLinkAppPath(href);
+  return path?.startsWith("/new?") ? path : null;
+}
+
+function MarkdownDraftPromptLink({
+  href,
+  path,
+  children,
+}: {
+  href: string;
+  path: string;
+  children: ReactNode;
+}) {
+  const router = useRouter();
+  return (
+    <a
+      href={href}
+      onClick={(event) => {
+        event.preventDefault();
+        void router.navigate({ href: path });
+      }}
+    >
+      {children}
+    </a>
+  );
+}
+
 function markdownUrlTransform(href: string) {
   if (parseAssistantCitationHref(href)) return href;
   if (parseComposerContextHref(href)) return href;
   if (parseThreadLinkHref(href)) return href;
+  if (markdownDraftPromptPath(href)) return href;
   if (isWindowsDrivePathHref(href)) return href;
   if (isLocalEditorFileHref(href)) return href;
   return rewriteMarkdownFileUriHref(href) ?? defaultUrlTransform(href);
@@ -1237,6 +1269,14 @@ const CHAT_MARKDOWN_COMPONENTS = {
         renderContextReference({ ...contextReference, label, leading, trailing })
       ) : (
         <span>{label}</span>
+      );
+    }
+    const draftPromptPath = href ? markdownDraftPromptPath(href) : null;
+    if (href && draftPromptPath) {
+      return (
+        <MarkdownDraftPromptLink href={href} path={draftPromptPath}>
+          {children}
+        </MarkdownDraftPromptLink>
       );
     }
     const normalizedHref = href ? normalizeMarkdownLinkHrefKey(href) : "";

@@ -137,8 +137,18 @@ export function NewThreadLinkView({ link }: { readonly link: NewThreadLink }) {
   };
 
   const openDraft = async (project: EnvironmentProject, extraPrompt?: string) => {
+    const text = [link.prompt?.text, extraPrompt].filter(Boolean).join("\n\n");
+    // A quote by itself is context for the user's next line.
+    const prompt =
+      link.kind === "new" &&
+      project.isScratch &&
+      text.split("\n").every((line) => /^>( |$)/.test(line))
+        ? `${text}\n\n`
+        : text;
     const opened = await handleNewThread(scopeProjectRef(project.environmentId, project.id), {
       replace: true,
+      forceNew: true,
+      ...(prompt ? { prompt } : {}),
     }).catch(() => null);
     if (opened === null) {
       setState({ status: "failed", message: "Blackbird could not open a new thread." });
@@ -169,11 +179,10 @@ export function NewThreadLinkView({ link }: { readonly link: NewThreadLink }) {
         );
       }
     }
-    const text = [link.prompt?.text, extraPrompt].filter(Boolean).join("\n\n");
-    if (text.length === 0) return;
+    if (prompt.length === 0) return;
     placeLinkedPrompt(
       opened.draftId,
-      { text, hiddenCharacters: link.prompt?.hiddenCharacters ?? 0 },
+      { text: prompt, hiddenCharacters: link.prompt?.hiddenCharacters ?? 0 },
       notes,
     );
   };
