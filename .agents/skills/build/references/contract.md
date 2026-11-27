@@ -16,6 +16,14 @@ At task entry, establish the current stage, intended delivery endpoint and exist
 
 Use the actual repository base and publishing configuration, respecting explicit branch constraints. Do not impose a universal main-versus-master policy or automatically retarget an existing PR. Never force-push over unseen work; prefer repository merge/rebase conventions with guarded writes. Preserve unrelated local changes.
 
+## Approval after the third commit
+
+Track the cumulative number of commits made for this task across Build, Ship, PR feedback, recovery and delegated workers. Preserve the count in the task record across sessions, stage changes, branches, rebases and squashes; these do not restart the allowance.
+
+After the third task commit, require explicit user approval **before making any further implementation changes**, including code, tests, configuration, documentation, formatting and CI repairs. Present the verified finding, proposed change, affected scope and intended validation as a concrete suggestion, then wait. Approval covers only that proposed batch; later changes require another approval. A broad Build/Ship request, earlier merge approval, bot feedback or a failing check is not approval for additional changes after this gate. Do not bypass it through another worker or by preparing edits before asking.
+
+Read-only diagnosis, tests that do not modify tracked files, evidence reporting and already authorized merge, deployment and observation of the unchanged candidate may continue. Unapproved blocking findings keep release blocked; propose them instead of silently fixing them.
+
 ## Canonical record and continuity
 
 Keep one compact task record with objective/accepted decisions, authority/exclusions, spec or brief location, repository/base/worktree/PR identity, exact revisions, stage/findings/ownership, incident IDs, evidence, dependencies, deployed artifact and observation/recovery status. Use an existing issue/PR/spec or private durable task note. Do not expose private records in public artifacts.

@@ -5,11 +5,26 @@ description: Merge an authorized ready change, verify its deployed version and c
 
 # Ship
 
-For testing/review evidence, follow `~/.agents/personal-memory/AGENTS.md` ("Testing and review evidence: Linear only"). Publish evidence only through the Linear integration, to a single evidence comment on the work's Linear issue. Update that comment in place: the newest version stays open and older versions go into collapsed `+++` accordions. Never submit or check evidence through a browser or GitHub uploads. Preserve narrower publication limits, and carry this policy into delegated briefs.
+Follow `~/.agents/personal-memory/AGENTS.md` ("Testing and review evidence: Linear only") for concise updates, uploads and history retention. Pass the policy to delegated workers; respect narrower publication limits.
 
 Merged is not delivered. Own the authorized change through production evidence and a clear observation outcome.
 
 Read [the delivery contract](../build/references/contract.md) and [incident memory](../build/references/incidents.md). Confirm existing merge/release authority, target, dependencies and recovery scope. Honor narrower verification-only requests. No arbitrary production writes or customer transactions. Data migrations require separate explicit scope, exact reviewed artifact and supported execution; naming a script in a brief is insufficient.
+
+## Approval after the third commit
+
+Follow the shared [three-commit approval gate](../build/references/contract.md#approval-after-the-third-commit). Count commits across the whole task, including earlier Build/Ship and delegated work. After the third commit, suggest further changes and wait for explicit user approval before editing; do not automatically repair new review or CI findings.
+
+## Kickoff: Linear issue closure
+
+Once the work's Linear issue is identified, ask once whether to close it after delivery is confirmed in production. Use the host's select-style question tool (for example `AskUserQuestion`), not free text, with these options:
+
+1. **Close once verified.** After `delivery verified`, set the issue to its team's completed status and read it back.
+2. **Leave it open.** Report the outcome; do not change the issue's status.
+
+Skip the question when the user already decided for this task, and record the choice in the task record. If no select tool exists, ask in plain text with the same numbered options. Unanswered means leave open. Unattended or scheduled runs do not ask; they leave the issue open and raise the question at handoff.
+
+The choice authorizes only that status change on that issue, and only after `delivery verified`. Never close on `merged`, `deployed`, `observation incomplete`, unproven or `service restored; delivery unmet`. If a Linear/GitHub automation already completed the issue at merge, do not reopen or close it yourself; report the mismatch with the verification state. No issue: skip this step and say so.
 
 ## 1. Recheck readiness and merge
 
@@ -53,4 +68,4 @@ Suggest a new or amended incident entry with evidence, escaped checks and an exe
 
 Report PR/merge and deployed revision, scenario/incident evidence, baseline comparisons, meaningful traffic, observation window/follow-up ID and remaining steps. Distinguish `PR ready`, `merged`, `release pending`, `deployed`, `observation incomplete`, `delivery verified`, and `service restored; delivery unmet`.
 
-Only mark delivery verified after the required behavior and observation evidence exist. Track issue completion within authorized scope and repository conventions. Do not delete branches/worktrees or dependencies as automatic cleanup. Preserve the task record for resumption, reconciling it with live state first.
+Only mark delivery verified after the required behavior and observation evidence exist. Close or leave the Linear issue as chosen at kickoff, and report which; otherwise track issue completion within authorized scope and repository conventions. Do not delete branches/worktrees or dependencies as automatic cleanup. Preserve the task record for resumption, reconciling it with live state first.

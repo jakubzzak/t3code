@@ -5,15 +5,19 @@ description: Implement an approved feature or demonstrated bug, test user behavi
 
 # Build
 
-For testing/review evidence, follow `~/.agents/personal-memory/AGENTS.md` ("Testing and review evidence: Linear only"). Publish evidence only through the Linear integration, to a single evidence comment on the work's Linear issue. Update that comment in place: the newest version stays open and older versions go into collapsed `+++` accordions. Never submit or check evidence through a browser or GitHub uploads. Preserve narrower publication limits, and carry this policy into delegated briefs.
+Follow `~/.agents/personal-memory/AGENTS.md` ("Testing and review evidence: Linear only") for concise updates, uploads and history retention. Pass the policy to delegated workers; respect narrower publication limits.
 
 Own implementation through the agreed delivery endpoint, usually PR readiness. Internal planning, testing, review and feedback are stages of this skill, not commands the user must remember.
 
 Read [the delivery contract](references/contract.md) and [incident memory](references/incidents.md). Respect explicit local-only, testing-only, review-only and no-publication requests. Testing-only and review-only modes do not authorize application or tracked-test repairs. Local-only and no-publication limits preserve scoped implementation authority while restricting publication. Production remains read-only subject to existing access and repository rules; no merge, deployment or production data writes in Build.
 
+## Approval after the third commit
+
+Follow the shared [three-commit approval gate](references/contract.md#approval-after-the-third-commit). Count commits across the whole task, including earlier Build/Ship and delegated work. After the third commit, suggest further changes and wait for explicit user approval before editing; do not automatically repair new review or CI findings.
+
 ## Evidence: always identify and submit
 
-Every Build run that tests, reviews or changes behavior ends with evidence, including testing-only, review-only and PR-feedback runs. Do not finish without it.
+Testing, review and behavior changes require evidence. Reuse unchanged published evidence by link; add an update only for material new results. This includes testing-only, review-only and PR-feedback work.
 
 1. **Identify the right evidence for what changed.**
    - UI: comparable before/after screenshots, plus recordings where interaction or timing matters.
@@ -23,8 +27,9 @@ Every Build run that tests, reviews or changes behavior ends with evidence, incl
    - Always: focused test results.
 
    Tie every item to the tested revision, its scenario and the exact source URL. Inspect each capture before using it. When visual captures don't apply, state why.
+
 2. **Find the work's Linear issue:** the issue linked to the PR, the issue key in the branch name (for example `prod-1234-…`), or the issue named in the task. Do not create an issue just to hold evidence.
-3. **Issue found:** submit everything to its single evidence comment under the rule above, then read it back through the integration.
+3. **Issue found:** publish the necessary proof under the rule above; attach detailed reports instead of expanding the comment. Read it back through the integration.
 4. **No issue:** publish nowhere. List the evidence in this chat instead. For each item, give what it shows, the scenario, the tested revision, the source URL and the local file path. Mark the list `not submitted: no Linear issue`.
 
 Explicit local-only or no-publication requests also get the chat list, marked `unpublished`. Pass these steps to delegated testers and reviewers. They return the evidence to the lead, and the lead submits it.
